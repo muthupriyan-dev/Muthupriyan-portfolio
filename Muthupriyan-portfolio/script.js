@@ -1,351 +1,160 @@
 /**
  * ============================================================================
- * MUTHUPRIYAN PORTFOLIO — EDITABLE DATA & INTERACTIVE ENGINE
+ * MUTHUPRIYAN PORTFOLIO — RENDERING & INTERACTION ENGINE
  * ============================================================================
- * Edit project descriptions, technologies, liveUrl, or repoUrl in PROJECTS below.
- * Buttons ("View Project" / "View Code") appear automatically when a real URL is set.
+ * Content lives in data.js. This file renders it and runs the interactions:
+ * canvas character, cursor, navigation, reveal effects, case studies, contact form.
  */
 
-const PERSONAL_INFO = {
-  name: 'Muthupriyan',
-  title: 'Full Stack Developer | Freelancer',
-  heroBio:
-    'Building modern web experiences across frontend, backend, AI and cybersecurity.',
-  aboutBio:
-    "I'm Muthupriyan, a Full Stack Developer and Freelancer focused on building modern, responsive and interactive web experiences. I work across frontend, backend, AI integrations and cybersecurity, turning ideas into practical digital products with clean design and useful functionality.",
-  email: 'smuthupriyan020108@gmail.com',
-  phone: '+91 8122510871',
-  github: 'https://github.com/muthupriyan-dev',
-  linkedin: 'https://www.linkedin.com/in/muthupriyan-s-b76698377',
-};
+/* ---------- helpers ---------- */
+const esc = (value) =>
+  String(value ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
 
-const AREAS_OF_WORK = [
-  {
-    title: 'Full Stack Development',
-    summary: 'End-to-end web architecture from responsive interfaces to scalable server logic.',
-    icon: 'layers',
-  },
-  {
-    title: 'Frontend Development',
-    summary: 'Interactive, accessible, and responsive client-side experiences built with modern web standards.',
-    icon: 'layout',
-  },
-  {
-    title: 'Backend Development',
-    summary: 'Reliable server applications, real-time communication, and structured database integration.',
-    icon: 'server',
-  },
-  {
-    title: 'AI Integration',
-    summary: 'Connecting modern LLM providers and intelligent workflows into practical web applications.',
-    icon: 'sparkles',
-  },
-  {
-    title: 'API Integration',
-    summary: 'Seamless third-party service orchestration, bots, media feeds, and real-time data pipelines.',
-    icon: 'webhook',
-  },
-  {
-    title: 'Cybersecurity',
-    summary: 'Security-aware development, reconnaissance tooling, vulnerability testing, and breach checks.',
-    icon: 'shieldCheck',
-  },
-  {
-    title: 'Automation',
-    summary: 'Streamlining repetitive workflows, bot systems, and smart utility tools.',
-    icon: 'workflow',
-  },
-];
+const icon = (name, cls = 'icon') =>
+  `<svg class="${cls}" aria-hidden="true"><use href="#i-${esc(name)}"/></svg>`;
 
-const SKILL_GROUPS = [
-  {
-    category: 'Cybersecurity',
-    id: 'cybersecurity',
-    icon: 'shield',
-    skills: ['Kali Linux', 'Linux', 'Nmap', 'Metasploit', 'Burp Suite', 'HIBP API'],
-  },
-  {
-    category: 'Frontend',
-    id: 'frontend',
-    icon: 'code',
-    skills: ['HTML5', 'CSS3', 'JavaScript', 'Chart.js'],
-  },
-  {
-    category: 'Backend & Database',
-    id: 'backend',
-    icon: 'database',
-    skills: ['Node.js', 'Express', 'Python', 'Firebase', 'Socket.IO'],
-  },
-  {
-    category: 'AI & APIs',
-    id: 'ai-apis',
-    icon: 'cpu',
-    skills: [
-      'Gemini API',
-      'Groq',
-      'OpenRouter',
-      'Hugging Face',
-      'Telegram Bot API',
-      'TMDB API',
-      'Tavily API',
-    ],
-  },
-  {
-    category: 'Tools & Deploy',
-    id: 'tools-deploy',
-    icon: 'wrench',
-    skills: ['Git', 'GitHub', 'Render', 'Netlify', 'VS Code', 'Termux'],
-  },
-];
+const isSafeUrl = (url) => typeof url === 'string' && /^https?:\/\//i.test(url);
 
-const PROJECTS = [
-  {
-    id: 'cvastra-ai',
-    index: '01',
-    name: 'CVastra AI',
-    category: 'AI Web App',
-    description:
-      'Full-stack resume analyzer that sends a resume to the Gemini API and returns structured scores across 7 dimensions, with feedback on how to improve it.',
-    technologies: ['Node.js', 'Express', 'Gemini API', 'JavaScript', 'Render', 'Netlify'],
-    liveUrl: 'https://poetic-bonbon-f18691.netlify.app/',
-    repoUrl: 'https://github.com/muthupriyan-dev/cvastra-ai',
-  },
-  {
-    id: 'telegram-ai-bot',
-    index: '02',
-    name: 'Telegram AI Bot',
-    category: 'Bot & Automation',
-    description:
-      'Telegram assistant that replies on my behalf when I am away. It keeps per-chat memory, uses live web search for current facts, and falls back across 7 AI providers when one fails or hits a rate limit.',
-    technologies: ['Node.js', 'Gemini', 'Groq', 'OpenRouter', 'Tavily', 'Firestore', 'Render'],
-    liveUrl: 'https://t.me/muthu_helper_bot',
-    repoUrl: 'https://github.com/muthupriyan-dev/telegram-ai-bot',
-  },
-  {
-    id: 'disciplinex',
-    index: '03',
-    name: 'DisciplineX',
-    category: 'Android App',
-    description:
-      'Native Android discipline app. An alarm rings and the phone stays locked until you finish a camera-counted challenge (push-ups, squats, jumping jacks) or a timed one, with streaks and a 24-hour penalty lock if you miss it.',
-    technologies: ['Kotlin', 'Jetpack Compose', 'ML Kit', 'Accessibility Service', 'Codemagic'],
-    liveUrl: 'https://disciplinex-web.netlify.app/',
-    repoUrl: 'https://github.com/muthupriyan-dev/disciplinex-android',
-  },
-  {
-    id: 'connectx',
-    index: '04',
-    name: 'ConnectX',
-    category: 'Real-time Web App',
-    // TODO: confirm description, stack and repo link for this project.
-    description: 'Anonymous real-time video chat platform built on WebRTC.',
-    technologies: ['WebRTC', 'Socket.IO', 'Node.js', 'Render'],
-    liveUrl: 'https://atti-app.onrender.com/',
-    repoUrl: null,
-  },
-  {
-    id: 'cinepick-ai',
-    index: '05',
-    name: 'CinePick AI',
-    category: 'Web App',
-    description:
-      'Movie recommendation app with picks by language, genre and mood, a genre-locked "Surprise Me" spin wheel, trending movies, a watchlist and a dark/light theme. No login needed.',
-    technologies: ['JavaScript', 'HTML', 'CSS', 'TMDb API', 'Netlify'],
-    liveUrl: 'https://cinepickai.netlify.app/',
-    repoUrl: 'https://github.com/muthupriyan-dev/cinepick-ai',
-  },
-  {
-    id: 'auto-answer',
-    index: '06',
-    name: 'Gemini Forms Assistant',
-    category: 'Chrome Extension',
-    description:
-      'Chrome extension with an Express backend that suggests answers for Google Forms using Gemini. It never submits the form, asks you to approve answers, and leaves personal-data fields empty. The API key stays on the backend.',
-    technologies: ['Chrome Extension MV3', 'Node.js', 'Express', 'Gemini API', 'Render'],
-    liveUrl: null,
-    repoUrl: 'https://github.com/muthupriyan-dev/Auto-answer',
-  },
-  {
-    id: 'moi-note',
-    index: '07',
-    name: 'Moi Note',
-    category: 'PWA',
-    description:
-      'Tamil-friendly Progressive Web App for recording and searching Moi (gift) contributions. Supports sign-in, add, edit, delete and search, and installs on a phone.',
-    technologies: ['JavaScript', 'Firebase Auth', 'Firestore', 'Service Worker', 'Netlify'],
-    liveUrl: 'https://moi-note.netlify.app/',
-    repoUrl: 'https://github.com/muthupriyan-dev/moi-note',
-  },
-  {
-    id: 'smart-attendance',
-    index: '08',
-    name: 'SmartAttend',
-    category: 'Web App',
-    description:
-      'Attendance system with a student portal and a teacher dashboard. Attendance is only allowed inside a set time window, with history, streaks and percentage tracking.',
-    technologies: ['JavaScript', 'Firebase Auth', 'Realtime Database', 'GitHub Pages'],
-    liveUrl: 'https://muthupriyan-dev.github.io/smart-attendance/attendance-system.html',
-    repoUrl: 'https://github.com/muthupriyan-dev/smart-attendance',
-  },
-  {
-    id: 'passguard-ultimate',
-    index: '09',
-    name: 'PassGuard Ultimate',
-    category: 'Security Tool',
-    description:
-      'Password generator, strength checker and breach checker. The leak check uses the Have I Been Pwned API with k-anonymity, so only the first 5 characters of the SHA-1 hash leave your browser.',
-    technologies: ['JavaScript', 'HIBP API', 'SHA-1', 'GitHub Pages'],
-    liveUrl: 'https://muthupriyan-dev.github.io/passguard_ultimate/',
-    repoUrl: 'https://github.com/muthupriyan-dev/passguard_ultimate',
-  },
-  {
-    id: 'phishguard',
-    index: '10',
-    name: 'PhishGuard',
-    category: 'Security Tool',
-    description:
-      'Browser-based tool that analyzes a pasted URL and shows a security assessment with safety recommendations, to build phishing awareness.',
-    technologies: ['JavaScript', 'HTML', 'CSS', 'GitHub Pages'],
-    liveUrl: 'https://muthupriyan-dev.github.io/phishguard/Phishguard-AI-Pro.html',
-    repoUrl: 'https://github.com/muthupriyan-dev/phishguard',
-  },
-  {
-    id: 'kilimind',
-    index: '11',
-    name: 'KiliMind',
-    category: 'Cultural Web App',
-    description:
-      'Tamil-language parrot fortune-telling app inspired by "kili josiyam", with a kolam, gopuram and diya inspired interface that works on mobile.',
-    technologies: ['JavaScript', 'HTML', 'CSS', 'GitHub Pages'],
-    liveUrl: 'https://muthupriyan-dev.github.io/Kilimind/kilimind.html',
-    repoUrl: 'https://github.com/muthupriyan-dev/Kilimind',
-  },
-];
+const extLink = (url, cls, inner, label) =>
+  `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer" class="${cls}"${label ? ` aria-label="${esc(label)}"` : ''}>${inner}</a>`;
 
-const ICONS = {
-  folderGit: `<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 20H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H20a2 2 0 0 1 2 2v5"/><circle cx="13" cy="12" r="2"/><path d="M18 19c-2.8 0-5-2.2-5-5v8"/><circle cx="20" cy="19" r="2"/></svg>`,
-  externalLink: `<svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>`,
-  github: `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>`,
-  layers: `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg>`,
-  layout: `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>`,
-  server: `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="8" x="2" y="2" rx="2" ry="2"/><rect width="20" height="8" x="2" y="14" rx="2" ry="2"/><line x1="6" x2="6.01" y1="6" y2="6"/><line x1="6" x2="6.01" y1="18" y2="18"/></svg>`,
-  sparkles: `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg>`,
-  webhook: `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 16.98h-5.99c-1.1 0-1.95.94-2.48 1.9A4 4 0 0 1 2 17c.01-.7.2-1.4.57-2"/><path d="m6 17 3.13-5.78c.53-.97.1-2.18-.5-3.1a4 4 0 1 1 6.89-4.06"/><path d="m12 6 3.13 5.73C15.66 12.7 16.9 13 18 13a4 4 0 0 1 0 8"/></svg>`,
-  shieldCheck: `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>`,
-  workflow: `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="8" x="3" y="3" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect width="8" height="8" x="13" y="13" rx="2"/></svg>`,
-  shield: `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg>`,
-  code: `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></svg>`,
-  database: `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></svg>`,
-  cpu: `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="16" x="4" y="4" rx="2"/><rect width="6" height="6" x="9" y="9" rx="1"/><path d="M15 2v2"/><path d="M15 20v2"/><path d="M2 15h2"/><path d="M2 9h2"/><path d="M20 15h2"/><path d="M20 9h2"/><path d="M9 2v2"/><path d="M9 20v2"/></svg>`,
-  wrench: `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>`,
-};
+const chips = (items, cls = 'project-card__tech-tag') =>
+  items.map((t) => `<li class="${cls}">${esc(t)}</li>`).join('');
 
 /* ============================================================================
-   1. RENDER DYNAMIC SECTIONS (PROJECTS, ABOUT, SKILLS)
+   1. RENDER SECTIONS FROM data.js
    ============================================================================ */
+function featuredCard(p, index) {
+  const status = PROJECT_STATUS[p.status] || '';
+  const links = [
+    isSafeUrl(p.liveUrl)
+      ? extLink(p.liveUrl, 'project-card__btn project-card__btn--primary', `<span>${esc(p.liveLabel || 'Live Demo')}</span>${icon('arrow', 'icon icon--sm')}`, `${p.name}: ${p.liveLabel || 'live demo'} (opens in a new tab)`)
+      : '',
+    isSafeUrl(p.repoUrl)
+      ? extLink(p.repoUrl, 'project-card__btn project-card__btn--secondary', `${icon('github', 'icon icon--sm')}<span>GitHub</span>`, `${p.name} source code on GitHub (opens in a new tab)`)
+      : '',
+  ].join('');
+
+  return `
+    <article class="featured-card reveal" data-project="${esc(p.id)}">
+      <div class="featured-card__media">
+        <img src="${esc(p.image)}" alt="${esc(p.imageAlt || p.name + ' preview')}" width="1200" height="750" loading="${index < 2 ? 'eager' : 'lazy'}" decoding="async" />
+        <span class="featured-card__index" aria-hidden="true">${String(index + 1).padStart(2, '0')}</span>
+        ${status ? `<span class="status-pill status-pill--${esc(p.status)}">${esc(status)}</span>` : ''}
+      </div>
+      <div class="featured-card__body">
+        <span class="project-card__category">${esc(p.category)}</span>
+        <h3 class="featured-card__title">${esc(p.name)}</h3>
+        <p class="featured-card__summary">${esc(p.summary)}</p>
+        <dl class="featured-card__facts">
+          <div><dt>Problem it solves</dt><dd>${esc(p.problem)}</dd></div>
+          <div><dt>My contribution</dt><dd>${esc(p.contribution)}</dd></div>
+        </dl>
+        <ul class="featured-card__features">${p.features.slice(0, 4).map((f) => `<li>${esc(f)}</li>`).join('')}</ul>
+        <ul class="project-card__tech-list" aria-label="${esc(p.name)} technologies">${chips(p.tech)}</ul>
+        ${p.statusNote ? `<p class="featured-card__note">${esc(p.statusNote)}</p>` : ''}
+        <div class="project-card__actions">
+          <button type="button" class="project-card__btn project-card__btn--case" data-case="${esc(p.id)}" aria-haspopup="dialog">
+            <span>Read case study</span>${icon('arrow', 'icon icon--sm')}
+          </button>
+          ${links}
+        </div>
+      </div>
+    </article>`;
+}
+
+function otherCard(p) {
+  const links = [
+    isSafeUrl(p.liveUrl) ? extLink(p.liveUrl, 'project-card__btn project-card__btn--primary', `<span>View Project</span>${icon('arrow', 'icon icon--sm')}`, `${p.name} live project (opens in a new tab)`) : '',
+    isSafeUrl(p.repoUrl) ? extLink(p.repoUrl, 'project-card__btn project-card__btn--secondary', `${icon('github', 'icon icon--sm')}<span>GitHub</span>`, `${p.name} source code (opens in a new tab)`) : '',
+  ].join('');
+  return `
+    <article class="project-card reveal">
+      <div class="project-card__top">
+        <span class="project-card__category">${esc(p.category)}</span>
+        <span class="project-card__icon-wrap" aria-hidden="true">${icon('folder')}</span>
+      </div>
+      <h3 class="project-card__title">${esc(p.name)}</h3>
+      <p class="project-card__description">${esc(p.description)}</p>
+      <ul class="project-card__tech-list" aria-label="${esc(p.name)} technologies">${chips(p.tech)}</ul>
+      ${links ? `<div class="project-card__actions">${links}</div>` : ''}
+    </article>`;
+}
+
 function renderPortfolioSections() {
-  const projectsGrid = document.getElementById('projects-grid');
-  if (projectsGrid) {
-    projectsGrid.innerHTML = PROJECTS.map((project) => {
-      const hasLiveUrl = Boolean(project.liveUrl);
-      const hasRepoUrl = Boolean(project.repoUrl);
-      const hasTech = Array.isArray(project.technologies) && project.technologies.length > 0;
+  const set = (id, html) => {
+    const el = document.getElementById(id);
+    if (el) el.innerHTML = html;
+  };
 
-      const categoryHtml = project.category
-        ? `<span class="project-card__category">${project.category}</span>`
-        : '';
+  set('featured-grid', FEATURED_PROJECTS.map(featuredCard).join(''));
+  set('other-grid', OTHER_PROJECTS.map(otherCard).join(''));
+  set('about-text', ABOUT_PARAGRAPHS.map((t) => `<p>${esc(t)}</p>`).join(''));
 
-      const techHtml = hasTech
-        ? `<ul class="project-card__tech-list" aria-label="${project.name} technologies">
-            ${project.technologies.map((t) => `<li class="project-card__tech-tag">${t}</li>`).join('')}
-          </ul>`
-        : '';
-
-      const actionsHtml =
-        hasLiveUrl || hasRepoUrl
-          ? `<div class="project-card__actions">
-              ${
-                hasLiveUrl
-                  ? `<a href="${project.liveUrl}" target="_blank" rel="noopener noreferrer" class="project-card__btn project-card__btn--primary">
-                      <span>View Project</span>
-                      ${ICONS.externalLink}
-                    </a>`
-                  : ''
-              }
-              ${
-                hasRepoUrl
-                  ? `<a href="${project.repoUrl}" target="_blank" rel="noopener noreferrer" class="project-card__btn project-card__btn--secondary">
-                      ${ICONS.github}
-                      <span>View Code</span>
-                    </a>`
-                  : ''
-              }
-            </div>`
-          : '';
-
-      return `
-        <article class="project-card${hasLiveUrl ? ' project-card--clickable' : ''}">
-          <div class="project-card__top">
-            <span class="project-card__index" aria-hidden="true">${project.index}</span>
-            <div class="project-card__icon-wrap" aria-hidden="true">${ICONS.folderGit}</div>
-          </div>
-          <div class="project-card__content">
-            ${categoryHtml}
-            <h3 class="project-card__title">${
-              hasLiveUrl
-                ? `<a href="${project.liveUrl}" target="_blank" rel="noopener noreferrer" class="project-card__link" aria-label="Open ${project.name} live project">${project.name}</a>`
-                : project.name
-            }</h3>
-            <p class="project-card__description">${project.description}</p>
-          </div>
-          ${techHtml}
-          ${actionsHtml}
-        </article>
-      `;
-    }).join('');
-  }
-
-  const areasGrid = document.getElementById('about-areas-grid');
-  if (areasGrid) {
-    areasGrid.innerHTML = AREAS_OF_WORK.map(
-      (area) => `
-      <article class="area-card">
-        <div class="area-card__icon" aria-hidden="true">${ICONS[area.icon] || ICONS.layers}</div>
+  set(
+    'about-areas-grid',
+    INTERESTS.map(
+      (a) => `
+      <article class="area-card reveal">
+        <div class="area-card__icon" aria-hidden="true">${icon(a.icon, 'icon icon--lg')}</div>
         <div class="area-card__body">
-          <h4 class="area-card__title">${area.title}</h4>
-          <p class="area-card__summary">${area.summary}</p>
+          <h4 class="area-card__title">${esc(a.title)}</h4>
+          <p class="area-card__summary">${esc(a.text)}</p>
         </div>
-      </article>
-    `
-    ).join('');
-  }
+      </article>`
+    ).join('')
+  );
 
-  const skillsGrid = document.getElementById('skills-groups-grid');
-  if (skillsGrid) {
-    skillsGrid.innerHTML = SKILL_GROUPS.map(
-      (group) => `
-      <article class="skill-group-card">
+  set(
+    'skills-groups-grid',
+    SKILL_GROUPS.map(
+      (g) => `
+      <article class="skill-group-card reveal">
         <div class="skill-group-header">
-          <span class="skill-group-icon" aria-hidden="true">${ICONS[group.icon] || ICONS.code}</span>
-          <h3 class="skill-group-title">${group.category}</h3>
-          <span class="skill-group-count">${group.skills.length}</span>
+          <span class="skill-group-icon" aria-hidden="true">${icon(g.icon, 'icon icon--lg')}</span>
+          <h3 class="skill-group-title">${esc(g.category)}</h3>
         </div>
-        <ul class="skill-badges-list" aria-label="${group.category} skills">
-          ${group.skills
-            .map(
-              (skill) => `
-            <li class="skill-badge">
-              <span class="skill-badge__dot" aria-hidden="true"></span>
-              <span class="skill-badge__name">${skill}</span>
-            </li>
-          `
-            )
-            .join('')}
+        <ul class="skill-badges-list" aria-label="${esc(g.category)} skills">
+          ${g.skills.map((s) => `<li class="skill-badge"><span class="skill-badge__dot" aria-hidden="true"></span><span class="skill-badge__name">${esc(s)}</span></li>`).join('')}
         </ul>
-      </article>
+      </article>`
+    ).join('')
+  );
+
+  const e = EDUCATION;
+  set(
+    'education-card',
     `
-    ).join('');
-  }
+    <div class="edu-card__icon" aria-hidden="true">${icon('cap', 'icon icon--lg')}</div>
+    <div class="edu-card__body">
+      <span class="edu-card__status">${esc(e.status)}</span>
+      <h3 class="edu-card__degree">${esc(e.degree)}</h3>
+      <p class="edu-card__school">${esc(e.institution)}</p>
+      ${e.coursework && e.coursework.length ? `<p class="edu-card__label">Relevant coursework</p><ul class="project-card__tech-list">${chips(e.coursework)}</ul>` : ''}
+      ${e.achievements && e.achievements.length ? `<p class="edu-card__label">Academic achievements</p><ul class="featured-card__features">${e.achievements.map((a) => `<li>${esc(a)}</li>`).join('')}</ul>` : ''}
+    </div>`
+  );
+
+  set(
+    'experience-list',
+    EXPERIENCE.map(
+      (x) => `
+      <article class="exp-card reveal">
+        <div class="exp-card__head">
+          <span class="exp-card__type">${icon('briefcase', 'icon icon--sm')} ${esc(x.type)}</span>
+          <span class="exp-card__period">${esc(x.period)}</span>
+        </div>
+        <h3 class="exp-card__title">${esc(x.title)}</h3>
+        <p class="exp-card__org">${esc(x.org)}</p>
+        <ul class="featured-card__features">${x.points.map((p) => `<li>${esc(p)}</li>`).join('')}</ul>
+      </article>`
+    ).join('')
+  );
 }
 
 /* ============================================================================
@@ -862,7 +671,7 @@ function initCustomCursor() {
 }
 
 /* ============================================================================
-   4. FLOATING GLASS NAVIGATION & SMOOTH SCROLL
+   4. NAVIGATION, SMOOTH SCROLL & ACTIVE SECTION
    ============================================================================ */
 function initNavbar() {
   const wrapper = document.getElementById('navbar-wrapper');
@@ -871,32 +680,24 @@ function initNavbar() {
   const menuIcon = document.getElementById('navbar-menu-icon');
   const closeIcon = document.getElementById('navbar-close-icon');
   const navLinks = document.querySelectorAll('[data-scroll-link]');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   let menuOpen = false;
-
   function setMenuOpen(open) {
     menuOpen = open;
     if (!toggleBtn || !mobileMenu) return;
     toggleBtn.setAttribute('aria-expanded', String(open));
     toggleBtn.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
-    if (open) {
-      mobileMenu.removeAttribute('hidden');
-      if (menuIcon) menuIcon.style.display = 'none';
-      if (closeIcon) closeIcon.style.display = 'block';
-    } else {
-      mobileMenu.setAttribute('hidden', '');
-      if (menuIcon) menuIcon.style.display = 'block';
-      if (closeIcon) closeIcon.style.display = 'none';
-    }
+    mobileMenu.toggleAttribute('hidden', !open);
+    if (menuIcon) menuIcon.style.display = open ? 'none' : 'block';
+    if (closeIcon) closeIcon.style.display = open ? 'block' : 'none';
   }
 
-  if (toggleBtn) {
-    toggleBtn.addEventListener('click', () => setMenuOpen(!menuOpen));
-  }
-
+  if (toggleBtn) toggleBtn.addEventListener('click', () => setMenuOpen(!menuOpen));
   window.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && menuOpen) {
       setMenuOpen(false);
+      if (toggleBtn) toggleBtn.focus();
     }
   });
 
@@ -904,45 +705,299 @@ function initNavbar() {
     link.addEventListener('click', (e) => {
       const href = link.getAttribute('href');
       if (href && href.startsWith('#')) {
+        const target = document.querySelector(href);
+        if (!target) return;
         e.preventDefault();
         setMenuOpen(false);
-        const target = document.querySelector(href);
-        if (target) {
-          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
+        target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
       }
     });
   });
 
-  const sections = ['work', 'about', 'skills', 'contact'];
+  // Experience is part of the Education nav item.
+  const sectionToNav = { hero: '#hero', work: '#work', about: '#about', skills: '#skills', education: '#education', experience: '#education', contact: '#contact' };
+  const ids = Object.keys(sectionToNav);
+
   function handleScroll() {
-    if (wrapper) {
-      wrapper.classList.toggle('navbar-wrapper--scrolled', window.scrollY > 40);
-    }
-
+    if (wrapper) wrapper.classList.toggle('navbar-wrapper--scrolled', window.scrollY > 40);
     const scrollPos = window.scrollY + window.innerHeight * 0.35;
-    let activeHref = '';
-    for (const id of sections) {
+    let activeHref = '#hero';
+    for (const id of ids) {
       const el = document.getElementById(id);
-      if (el) {
-        const top = el.offsetTop;
-        const height = el.offsetHeight;
-        if (scrollPos >= top && scrollPos < top + height) {
-          activeHref = `#${id}`;
-        }
-      }
+      if (el && scrollPos >= el.offsetTop) activeHref = sectionToNav[id];
     }
-
-    document.querySelectorAll('.navbar-link').forEach((link) => {
-      link.classList.toggle('navbar-link--active', link.getAttribute('href') === activeHref);
+    document.querySelectorAll('.navbar-link').forEach((l) => {
+      const on = l.getAttribute('href') === activeHref;
+      l.classList.toggle('navbar-link--active', on);
+      if (on) l.setAttribute('aria-current', 'true');
+      else l.removeAttribute('aria-current');
     });
-    document.querySelectorAll('.navbar-mobile-link').forEach((link) => {
-      link.classList.toggle('navbar-mobile-link--active', link.getAttribute('href') === activeHref);
+    document.querySelectorAll('.navbar-mobile-link').forEach((l) => {
+      l.classList.toggle('navbar-mobile-link--active', l.getAttribute('href') === activeHref);
     });
   }
-
   window.addEventListener('scroll', handleScroll, { passive: true });
   handleScroll();
+}
+
+/* ============================================================================
+   5. SUBTLE REVEAL ON SCROLL (CSS only; respects prefers-reduced-motion)
+   ============================================================================ */
+function initReveal() {
+  const items = document.querySelectorAll('.reveal');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce || !('IntersectionObserver' in window)) {
+    items.forEach((el) => el.classList.add('is-visible'));
+    return;
+  }
+  document.documentElement.classList.add('reveal-ready');
+  const io = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((en) => {
+        if (en.isIntersecting) {
+          en.target.classList.add('is-visible');
+          io.unobserve(en.target);
+        }
+      });
+    },
+    { rootMargin: '0px 0px -8% 0px', threshold: 0.08 }
+  );
+  items.forEach((el) => io.observe(el));
+}
+
+/* ============================================================================
+   6. CASE STUDY DIALOG (shareable via #case-<id>)
+   ============================================================================ */
+function caseStudyHtml(p) {
+  const c = p.caseStudy;
+  const status = PROJECT_STATUS[p.status] || '';
+  const list = (arr) => `<ul class="case-list">${arr.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>`;
+  const links = [
+    isSafeUrl(p.liveUrl) ? extLink(p.liveUrl, 'project-card__btn project-card__btn--primary', `<span>${esc(p.liveLabel || 'Live Demo')}</span>${icon('arrow', 'icon icon--sm')}`) : '',
+    isSafeUrl(p.repoUrl) ? extLink(p.repoUrl, 'project-card__btn project-card__btn--secondary', `${icon('github', 'icon icon--sm')}<span>GitHub</span>`) : '',
+  ].join('');
+
+  return `
+    <header class="case-hero">
+      <span class="project-card__category">${esc(p.category)}</span>
+      <h2 id="case-title" class="case-title">${esc(p.name)}</h2>
+      ${status ? `<span class="status-pill status-pill--${esc(p.status)} status-pill--inline">${esc(status)}</span>` : ''}
+      ${p.statusNote ? `<p class="case-note">${esc(p.statusNote)}</p>` : ''}
+      <div class="project-card__actions">${links}</div>
+    </header>
+    <img class="case-image" src="${esc(p.image)}" alt="${esc(p.imageAlt || p.name + ' screenshot')}" width="1200" height="750" decoding="async" />
+    <section class="case-section"><h3>Project overview</h3><p>${esc(c.overview)}</p></section>
+    <section class="case-section"><h3>Why I built this</h3><p>${esc(c.why)}</p></section>
+    <div class="case-two">
+      <section class="case-section"><h3>Problem statement</h3><p>${esc(c.problem)}</p></section>
+      <section class="case-section"><h3>Solution</h3><p>${esc(c.solution)}</p></section>
+    </div>
+    <section class="case-section"><h3>Key features</h3>${list(p.features)}</section>
+    <section class="case-section"><h3>Technologies used</h3><ul class="project-card__tech-list">${chips(p.tech)}</ul></section>
+    <section class="case-section"><h3>Architecture / workflow</h3><ol class="case-steps">${c.workflow.map((s) => `<li>${esc(s)}</li>`).join('')}</ol></section>
+    <section class="case-section"><h3>Screenshots</h3><p class="case-muted">Real screenshots will be added here. The image above is a temporary placeholder.</p></section>
+    <section class="case-section"><h3>Challenges faced</h3>${list(c.challenges)}</section>
+    <section class="case-section"><h3>What I learned</h3>${list(c.learned)}</section>
+    <section class="case-section"><h3>My contribution</h3><p>${esc(p.contribution)}</p></section>`;
+}
+
+function initCaseStudies() {
+  const dlg = document.getElementById('case-dialog');
+  const content = document.getElementById('case-content');
+  const closeBtn = document.getElementById('case-close');
+  if (!dlg || !content) return;
+  let opener = null;
+
+  function open(id, fromHash) {
+    const p = FEATURED_PROJECTS.find((x) => x.id === id);
+    if (!p) return;
+    content.innerHTML = caseStudyHtml(p);
+    dlg.scrollTop = 0;
+    if (typeof dlg.showModal === 'function') {
+      if (!dlg.open) dlg.showModal();
+    } else {
+      dlg.setAttribute('open', '');
+    }
+    document.documentElement.classList.add('modal-open');
+    if (!fromHash) history.replaceState(null, '', `#case-${id}`);
+  }
+
+  function close() {
+    if (dlg.open) dlg.close();
+  }
+
+  dlg.addEventListener('close', () => {
+    document.documentElement.classList.remove('modal-open');
+    if (location.hash.startsWith('#case-')) history.replaceState(null, '', location.pathname + location.search + '#work');
+    if (opener && document.contains(opener)) opener.focus();
+    opener = null;
+  });
+  closeBtn.addEventListener('click', close);
+  dlg.addEventListener('click', (e) => {
+    if (e.target === dlg) close(); // click on the backdrop
+  });
+
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-case]');
+    if (!btn) return;
+    opener = btn;
+    open(btn.getAttribute('data-case'), false);
+  });
+
+  const fromHash = () => {
+    const m = location.hash.match(/^#case-([a-z0-9-]+)$/);
+    if (m) open(m[1], true);
+  };
+  window.addEventListener('hashchange', () => {
+    if (location.hash.startsWith('#case-')) fromHash();
+  });
+  fromHash();
+}
+
+/* ============================================================================
+   7. RESUME LINKS (enabled only when the PDF really exists)
+   ============================================================================ */
+function initResume() {
+  const links = document.querySelectorAll('[data-resume-link]');
+  if (!links.length) return;
+  links.forEach((a) => a.setAttribute('href', SITE_CONFIG.resumeUrl));
+
+  const disable = () =>
+    links.forEach((a) => {
+      a.classList.add('is-disabled');
+      a.setAttribute('aria-disabled', 'true');
+      a.removeAttribute('download');
+      a.setAttribute('title', 'Resume will be available soon');
+      a.addEventListener('click', (e) => {
+        e.preventDefault();
+        showToast('Resume is not uploaded yet. Please email me and I will send it.');
+      });
+    });
+
+  fetch(SITE_CONFIG.resumeUrl, { method: 'HEAD' })
+    .then((r) => {
+      const type = r.headers.get('content-type') || '';
+      if (!r.ok || type.includes('text/html')) disable();
+    })
+    .catch(disable);
+}
+
+function showToast(message) {
+  let t = document.getElementById('toast');
+  if (!t) {
+    t = document.createElement('div');
+    t.id = 'toast';
+    t.className = 'toast';
+    t.setAttribute('role', 'status');
+    document.body.appendChild(t);
+  }
+  t.textContent = message;
+  t.classList.add('toast--show');
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(() => t.classList.remove('toast--show'), 3600);
+}
+
+/* ============================================================================
+   8. CONTACT FORM (validation, loading, success/error; real backend optional)
+   ============================================================================ */
+function initContactForm() {
+  const form = document.getElementById('contact-form');
+  if (!form) return;
+  const status = document.getElementById('cf-status');
+  const submit = document.getElementById('cf-submit');
+  const fields = {
+    name: form.elements.name,
+    email: form.elements.email,
+    subject: form.elements.subject,
+    message: form.elements.message,
+  };
+  const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+  function validate() {
+    const rules = {
+      name: (v) => (v.trim().length < 2 ? 'Please enter your name.' : ''),
+      email: (v) => (!emailRe.test(v.trim()) ? 'Please enter a valid email address.' : ''),
+      subject: (v) => (v.trim().length < 3 ? 'Please add a short subject.' : ''),
+      message: (v) => (v.trim().length < 10 ? 'Please write at least 10 characters.' : ''),
+    };
+    let firstBad = null;
+    Object.keys(rules).forEach((k) => {
+      const msg = rules[k](fields[k].value);
+      document.getElementById(`cf-${k}-err`).textContent = msg;
+      fields[k].setAttribute('aria-invalid', msg ? 'true' : 'false');
+      if (msg && !firstBad) firstBad = fields[k];
+    });
+    return firstBad;
+  }
+
+  function setStatus(msg, kind) {
+    status.textContent = msg;
+    status.className = 'form-status' + (kind ? ` form-status--${kind}` : '');
+  }
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    setStatus('', '');
+    if (form.elements.website.value) return; // honeypot: silently drop bots
+    const bad = validate();
+    if (bad) {
+      bad.focus();
+      return;
+    }
+
+    const payload = {
+      name: fields.name.value.trim(),
+      email: fields.email.value.trim(),
+      subject: fields.subject.value.trim(),
+      message: fields.message.value.trim(),
+    };
+
+    // No backend configured: be honest and fall back to the visitor's email app.
+    if (!isSafeUrl(SITE_CONFIG.formEndpoint)) {
+      const body = `${payload.message}\n\n— ${payload.name} (${payload.email})`;
+      const href = `mailto:${SITE_CONFIG.email}?subject=${encodeURIComponent(payload.subject)}&body=${encodeURIComponent(body)}`;
+      setStatus('The form service is not connected yet, so I am opening your email app with your message ready to send.', 'info');
+      window.location.href = href;
+      return;
+    }
+
+    submit.disabled = true;
+    submit.classList.add('is-loading');
+    setStatus('Sending…', 'info');
+    try {
+      const res = await fetch(SITE_CONFIG.formEndpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      if (!res.ok) throw new Error('bad status ' + res.status);
+      form.reset();
+      setStatus('Thanks! Your message was sent. I will reply to your email soon.', 'success');
+    } catch (err) {
+      setStatus(`Sorry, the message could not be sent. Please email me directly at ${SITE_CONFIG.email}.`, 'error');
+    } finally {
+      submit.disabled = false;
+      submit.classList.remove('is-loading');
+    }
+  });
+
+  form.addEventListener('input', (e) => {
+    const t = e.target;
+    if (t.getAttribute && t.getAttribute('aria-invalid') === 'true') validate();
+  });
+}
+
+/* ============================================================================
+   9. OPTIONAL PRIVACY-FRIENDLY ANALYTICS (off until configured)
+   ============================================================================ */
+function initAnalytics() {
+  const domain = SITE_CONFIG.analytics && SITE_CONFIG.analytics.plausibleDomain;
+  if (!domain || navigator.doNotTrack === '1') return;
+  const s = document.createElement('script');
+  s.defer = true;
+  s.src = 'https://plausible.io/js/script.js';
+  s.setAttribute('data-domain', domain);
+  document.head.appendChild(s);
 }
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -950,4 +1005,9 @@ document.addEventListener('DOMContentLoaded', () => {
   initCursorCharacter();
   initCustomCursor();
   initNavbar();
+  initReveal();
+  initCaseStudies();
+  initResume();
+  initContactForm();
+  initAnalytics();
 });
