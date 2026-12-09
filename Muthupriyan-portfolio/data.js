@@ -5,8 +5,10 @@
  * Only verified information is included. Fields left empty ('' / null / [])
  * are simply hidden on the page.
  *
- * Project images live in ./assets/projects/<id>.webp (temporary placeholders).
- * To replace one: upload your image with the SAME file name, or change `image`.
+ * Project images live in ./assets/projects/<id>.webp (CVastra AI is still a placeholder).
+ * To replace one: upload your image with the SAME file name AND bump the number after
+ * `?v=` in its `image` line (vercel.json caches images for a year, so a new number is what
+ * makes visitors see the new picture).
  */
 
 const SITE_CONFIG = {
@@ -42,8 +44,8 @@ const FEATURED_PROJECTS = [
     status: 'testing',
     statusNote:
       'Still in development. Debug builds are tested on real phones (including friends’ phones); it is not published on the Play Store.',
-    image: './assets/projects/disciplinex.webp',
-    imageAlt: 'DisciplineX app preview (temporary placeholder image)',
+    image: './assets/projects/disciplinex.webp?v=2',
+    imageAlt: 'DisciplineX Android app banner: alarm-based workout challenges with camera rep counting and app lock',
     summary:
       'Native Android app that rings an alarm and keeps your phone locked until you finish a camera-counted workout.',
     problem:
@@ -92,7 +94,7 @@ const FEATURED_PROJECTS = [
     name: 'CVastra AI',
     category: 'AI Web App',
     status: 'live',
-    image: './assets/projects/cvastra-ai.webp',
+    image: './assets/projects/cvastra-ai.webp?v=2',
     imageAlt: 'CVastra AI preview (temporary placeholder image)',
     summary:
       'Full-stack resume analyzer that sends a resume to the Gemini API and returns structured scores with feedback.',
@@ -137,8 +139,8 @@ const FEATURED_PROJECTS = [
     name: 'Telegram AI Bot',
     category: 'Bot & Automation',
     status: 'live',
-    image: './assets/projects/telegram-ai-bot.webp',
-    imageAlt: 'Telegram AI Bot preview (temporary placeholder image)',
+    image: './assets/projects/telegram-ai-bot.webp?v=2',
+    imageAlt: 'Telegram AI Bot banner showing the Muthu Helper Bot menu inside Telegram',
     summary:
       'Telegram assistant that replies on my behalf when I am away, with memory, live web search and multi-provider AI fallback.',
     problem: 'Messages pile up when I am away, and a single AI provider can fail or hit rate limits.',
@@ -183,8 +185,8 @@ const FEATURED_PROJECTS = [
     name: 'CinePick AI',
     category: 'Web App',
     status: 'live',
-    image: './assets/projects/cinepick-ai.webp',
-    imageAlt: 'CinePick AI preview (temporary placeholder image)',
+    image: './assets/projects/cinepick-ai.webp?v=2',
+    imageAlt: 'CinePick AI banner: AI-powered movie recommendations with filters and watchlist',
     summary:
       'Movie recommendation app with picks by language, genre and mood, a “Surprise Me” spin wheel and a watchlist. No login needed.',
     problem: 'Choosing what to watch takes longer than watching it.',
@@ -226,8 +228,8 @@ const FEATURED_PROJECTS = [
     name: 'Moi Note',
     category: 'PWA',
     status: 'live',
-    image: './assets/projects/moi-note.webp',
-    imageAlt: 'Moi Note preview (temporary placeholder image)',
+    image: './assets/projects/moi-note.webp?v=2',
+    imageAlt: 'Moi Note banner: Tamil gift and finance tracking PWA shown on a phone',
     summary:
       'Tamil-friendly Progressive Web App for recording and searching Moi (gift) contributions at family functions.',
     problem: 'Moi records kept on paper are easy to lose and hard to search later.',
@@ -271,8 +273,8 @@ const FEATURED_PROJECTS = [
     category: 'Chrome Extension',
     status: 'source',
     statusNote: 'Open-source Chrome extension with a Node.js backend. Source code is on GitHub.',
-    image: './assets/projects/auto-answer.webp',
-    imageAlt: 'Gemini Forms Assistant preview (temporary placeholder image)',
+    image: './assets/projects/auto-answer.webp?v=2',
+    imageAlt: 'Gemini Forms Assistant Chrome extension settings panel next to an auto-filled Google Form',
     summary:
       'Chrome extension with an Express backend that uses Gemini to help answer Google Forms. It never submits the form for you.',
     problem: 'Filling long Google Forms by hand is slow and repetitive.',

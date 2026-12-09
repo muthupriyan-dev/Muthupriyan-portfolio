@@ -1,18 +1,21 @@
 :root {
+  /* Hero keeps its red look (white text lives only there) */
   --hero-red-core: #d81912;
   --hero-red-mid: #c61510;
   --hero-red-edge: #bc130e;
-  --bg-dark: #070709;
-  --bg-elevated: #0e0e12;
-  --bg-card: rgba(20, 20, 26, 0.72);
-  --bg-card-hover: rgba(28, 28, 36, 0.9);
-  --border-subtle: rgba(255, 255, 255, 0.08);
-  --border-accent: rgba(255, 46, 36, 0.38);
-  --text-primary: #f7f7f9;
-  --text-secondary: rgba(247, 247, 249, 0.72);
-  --text-muted: rgba(247, 247, 249, 0.48);
-  --accent-red: #ff251b;
-  --accent-red-soft: rgba(255, 37, 27, 0.14);
+  /* Rest of the site: red + white theme, black text */
+  --bg-dark: #ffffff;
+  --bg-elevated: #fff4f2;
+  --bg-card: #ffffff;
+  --bg-card-hover: #ffffff;
+  --border-subtle: rgba(11, 11, 14, 0.1);
+  --border-accent: rgba(216, 25, 18, 0.38);
+  --text-primary: #0b0b0e;
+  --text-secondary: rgba(11, 11, 14, 0.76);
+  --text-muted: rgba(11, 11, 14, 0.55);
+  --accent-red: #d81912;
+  --accent-red-soft: rgba(216, 25, 18, 0.09);
+  --card-shadow: 0 10px 30px rgba(120, 20, 10, 0.08);
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-display: 'Syne', 'Inter', sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
@@ -64,8 +67,11 @@ body {
 }
 
 :focus-visible {
-  outline: 2px solid #ffffff;
+  outline: 2px solid var(--accent-red);
   outline-offset: 3px;
+}
+.hero-section :focus-visible {
+  outline-color: #ffffff;
 }
 
 /* ==================================================
@@ -1289,7 +1295,7 @@ body {
 }
 .featured-card:hover { transform: translateY(-5px); border-color: var(--border-accent); box-shadow: 0 24px 48px rgba(0,0,0,0.45), 0 0 32px rgba(255,37,27,0.1); }
 
-.featured-card__media { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: #120a0b; }
+.featured-card__media { position: relative; aspect-ratio: 1200 / 632; overflow: hidden; background: #f3e9e7; }
 .featured-card__media img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
 .featured-card:hover .featured-card__media img { transform: scale(1.04); }
 .featured-card__index { position: absolute; top: 0.85rem; left: 1rem; font-family: var(--font-mono); font-size: 0.8rem; color: rgba(255,255,255,0.8); text-shadow: 0 2px 8px rgba(0,0,0,0.6); }
@@ -1396,7 +1402,7 @@ button.project-card__btn { font: inherit; cursor: pointer; }
 .case-hero { display: grid; gap: 0.6rem; margin-bottom: 1.4rem; padding-right: 3.5rem; justify-items: start; }
 .case-title { font-family: var(--font-display); font-size: clamp(1.9rem, 4vw, 2.8rem); font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; }
 .case-note { font-size: 0.88rem; color: #fcd34d; }
-.case-image { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 1rem; margin-bottom: 1.6rem; border: 1px solid var(--border-subtle); }
+.case-image { width: 100%; height: auto; aspect-ratio: 1200 / 632; object-fit: cover; border-radius: 1rem; margin-bottom: 1.6rem; border: 1px solid var(--border-subtle); }
 .case-section { margin-bottom: 1.6rem; }
 .case-section h3 { font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-red); margin-bottom: 0.55rem; font-weight: 500; }
 .case-section p, .case-list li, .case-steps li { color: var(--text-secondary); font-size: 0.98rem; line-height: 1.7; }
@@ -1436,3 +1442,131 @@ button.project-card__btn { font: inherit; cursor: pointer; }
   .hero-btn { gap: 0.4rem; padding-left: 0.5rem; padding-right: 0.5rem; font-size: 0.8rem; }
   .hero-btn .icon { width: 16px; height: 16px; }
 }
+
+
+/* ==================================================
+   RED + WHITE THEME (everything below the hero)
+   Hero text stays white on the red background.
+   ================================================== */
+
+/* Navbar: white glass pill, black letters, red active item */
+.navbar-pill {
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(11, 11, 14, 0.08);
+  box-shadow: 0 12px 32px rgba(60, 10, 5, 0.22);
+}
+.navbar-wrapper--scrolled .navbar-pill {
+  background: rgba(255, 255, 255, 0.96);
+  border-color: rgba(11, 11, 14, 0.1);
+  box-shadow: 0 16px 38px rgba(60, 10, 5, 0.22);
+}
+.navbar-brand { color: #0b0b0e; }
+.navbar-brand__dot { background: #d81912; box-shadow: 0 0 10px rgba(216, 25, 18, 0.6); }
+.navbar-link { color: rgba(11, 11, 14, 0.82); }
+.navbar-link:hover { color: #0b0b0e; background: rgba(11, 11, 14, 0.06); }
+.navbar-link--active, .navbar-link--active:hover { color: #ffffff; background: #d81912; }
+.navbar-mobile-toggle { border: 1px solid rgba(11, 11, 14, 0.16); background: rgba(11, 11, 14, 0.04); color: #0b0b0e; }
+.navbar-mobile-toggle:hover { background: rgba(11, 11, 14, 0.1); }
+.navbar-mobile-menu {
+  background: rgba(255, 255, 255, 0.97);
+  border: 1px solid rgba(11, 11, 14, 0.1);
+  box-shadow: 0 20px 44px rgba(60, 10, 5, 0.25);
+}
+.navbar-mobile-link { color: rgba(11, 11, 14, 0.88); }
+.navbar-mobile-link:hover, .navbar-mobile-link--active { background: #d81912; color: #ffffff; }
+@media (max-width: 768px) {
+  .navbar-pill { background: rgba(255, 255, 255, 0.95); }
+}
+
+/* Cursor: dark on white sections (JS adds .on-light when the hero is out of view) */
+.on-light .cursor-dot { background: #d81912; box-shadow: 0 0 10px rgba(216, 25, 18, 0.55); }
+.on-light .cursor-aura { border-color: rgba(11, 11, 14, 0.4); background: radial-gradient(circle, rgba(216, 25, 18, 0.12) 0%, rgba(216, 25, 18, 0) 72%); }
+.on-light .cursor-aura--active { border-color: rgba(216, 25, 18, 0.8); background: radial-gradient(circle, rgba(216, 25, 18, 0.2) 0%, rgba(216, 25, 18, 0.02) 75%); }
+
+/* Sections */
+.projects-section { background: linear-gradient(180deg, #ffffff 0%, #fff7f5 100%); }
+.about-section { background: var(--bg-elevated); }
+.skills-section, .education-section, .experience-section { background: #ffffff; }
+.contact-section { background: linear-gradient(180deg, var(--bg-elevated) 0%, #ffe9e6 100%); }
+
+/* Cards: white, soft shadow, red hover */
+.project-card, .area-card, .skill-group-card, .featured-card, .edu-card, .exp-card, .contact-form {
+  box-shadow: var(--card-shadow);
+}
+.project-card:hover, .featured-card:hover { box-shadow: 0 22px 44px rgba(120, 20, 10, 0.16), 0 0 0 1px rgba(216, 25, 18, 0.12); }
+.skill-group-card:hover { border-color: var(--border-accent); }
+.project-card__tech-tag { background: rgba(11, 11, 14, 0.04); }
+.skill-group-count { background: rgba(11, 11, 14, 0.05); }
+.skill-badge { background: #fff8f7; border: 1px solid rgba(11, 11, 14, 0.1); }
+.skill-badge:hover { background: rgba(216, 25, 18, 0.08); }
+.about-bio-card {
+  background: linear-gradient(145deg, rgba(216, 25, 18, 0.08) 0%, #ffffff 60%);
+  border: 1px solid rgba(11, 11, 14, 0.1);
+  box-shadow: var(--card-shadow);
+}
+.about-bio-badge { background: #ffffff; border: 1px solid rgba(11, 11, 14, 0.12); }
+.status-indicator { box-shadow: 0 0 8px rgba(34, 197, 94, 0.6); }
+
+/* Buttons: red primary (white label), white secondary (black label) */
+.project-card__btn--primary { background: #d81912; color: #ffffff; }
+.project-card__btn--primary:hover { background: #b9130d; }
+.project-card__btn--secondary { background: #ffffff; color: var(--text-primary); border: 1px solid rgba(11, 11, 14, 0.16); }
+.project-card__btn--secondary:hover { background: #fff4f2; border-color: var(--border-accent); }
+.project-card__btn--case { background: var(--accent-red-soft); color: var(--text-primary); border: 1px solid var(--border-accent); }
+.project-card__btn--case:hover { background: rgba(216, 25, 18, 0.18); }
+.featured-card__note { color: #7c3f00; background: rgba(251, 191, 36, 0.16); border-color: rgba(217, 119, 6, 0.35); }
+
+/* Status pills sit on top of the banner images, so they keep their dark glass look */
+
+/* Contact */
+.contact-panel {
+  background: radial-gradient(circle at top right, rgba(216, 25, 18, 0.12) 0%, rgba(255, 255, 255, 0.96) 58%), #ffffff;
+  border: 1px solid rgba(11, 11, 14, 0.1);
+  box-shadow: var(--card-shadow);
+}
+.contact-btn--primary { background: #d81912; color: #ffffff; box-shadow: 0 12px 26px rgba(216, 25, 18, 0.28); }
+.contact-btn--primary:hover { background: #b9130d; }
+.contact-btn--glass { background: #ffffff; color: var(--text-primary); border: 1px solid rgba(11, 11, 14, 0.16); }
+.contact-btn--glass:hover { background: #fff4f2; border-color: var(--border-accent); }
+.contact-link:hover { color: var(--accent-red); }
+.contact-card { background: #ffffff; }
+.field input, .field textarea { background: #ffffff; border: 1px solid rgba(11, 11, 14, 0.2); color: var(--text-primary); }
+.field input:focus, .field textarea:focus { outline: 2px solid var(--accent-red); background: #ffffff; }
+.field [aria-invalid='true'] { border-color: #d92d20; }
+.field-error, .form-status--error { color: #b42318; }
+.form-status--success { color: #15803d; }
+
+/* Footer */
+.site-footer { background: #ffffff; border-top: 1px solid var(--border-subtle); }
+.footer-social-link:hover { color: var(--accent-red); }
+
+/* Toast */
+.toast { background: #ffffff; color: var(--text-primary); box-shadow: 0 12px 30px rgba(60, 10, 5, 0.22); }
+
+/* Case-study dialog */
+.case-dialog { background: #ffffff; color: var(--text-primary); }
+.case-dialog::backdrop { background: rgba(20, 4, 3, 0.72); }
+.case-close { background: #ffffff; color: #0b0b0e; border: 1px solid rgba(11, 11, 14, 0.2); }
+.case-note { color: #7c3f00; }
+.case-steps li::before { background: var(--accent-red); color: #ffffff; }
+
+/* Skip link */
+.skip-to-content { background: #0b0b0e; color: #ffffff; }
+
+/* Banner index chip + status pill now sit outside the banner so the artwork stays clean */
+.featured-card__index {
+  top: 0.7rem; left: 0.75rem; padding: 0.2rem 0.55rem; border-radius: 999px;
+  background: rgba(11, 11, 14, 0.72); color: #ffffff; text-shadow: none;
+}
+.featured-card__meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; }
+.featured-card__meta .project-card__category { margin-bottom: 0; }
+.status-pill--inline {
+  position: static; margin: 0; background: #ffffff; color: #0b0b0e;
+  border: 1px solid rgba(11, 11, 14, 0.18);
+}
+.status-pill--live.status-pill--inline { background: #ecfdf3; border-color: rgba(21, 128, 61, 0.45); color: #15803d; }
+.status-pill--testing.status-pill--inline { background: #fffbeb; border-color: rgba(180, 83, 9, 0.45); color: #92400e; }
+.status-pill--source.status-pill--inline { background: #eff6ff; border-color: rgba(29, 78, 216, 0.4); color: #1d4ed8; }
+
+/* The 01/02 number chip covered parts of the banners, so it is hidden (still in the markup, aria-hidden) */
+.featured-card__index { display: none; }

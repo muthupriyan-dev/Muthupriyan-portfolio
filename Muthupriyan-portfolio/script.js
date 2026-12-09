@@ -43,12 +43,14 @@ function featuredCard(p, index) {
   return `
     <article class="featured-card reveal" data-project="${esc(p.id)}">
       <div class="featured-card__media">
-        <img src="${esc(p.image)}" alt="${esc(p.imageAlt || p.name + ' preview')}" width="1200" height="750" loading="${index < 2 ? 'eager' : 'lazy'}" decoding="async" />
+        <img src="${esc(p.image)}" alt="${esc(p.imageAlt || p.name + ' preview')}" width="1200" height="632" loading="${index < 2 ? 'eager' : 'lazy'}" decoding="async" />
         <span class="featured-card__index" aria-hidden="true">${String(index + 1).padStart(2, '0')}</span>
-        ${status ? `<span class="status-pill status-pill--${esc(p.status)}">${esc(status)}</span>` : ''}
       </div>
       <div class="featured-card__body">
-        <span class="project-card__category">${esc(p.category)}</span>
+        <div class="featured-card__meta">
+          <span class="project-card__category">${esc(p.category)}</span>
+          ${status ? `<span class="status-pill status-pill--inline status-pill--${esc(p.status)}">${esc(status)}</span>` : ''}
+        </div>
         <h3 class="featured-card__title">${esc(p.name)}</h3>
         <p class="featured-card__summary">${esc(p.summary)}</p>
         <dl class="featured-card__facts">
@@ -785,7 +787,7 @@ function caseStudyHtml(p) {
       ${p.statusNote ? `<p class="case-note">${esc(p.statusNote)}</p>` : ''}
       <div class="project-card__actions">${links}</div>
     </header>
-    <img class="case-image" src="${esc(p.image)}" alt="${esc(p.imageAlt || p.name + ' screenshot')}" width="1200" height="750" decoding="async" />
+    <img class="case-image" src="${esc(p.image)}" alt="${esc(p.imageAlt || p.name + ' screenshot')}" width="1200" height="632" decoding="async" />
     <section class="case-section"><h3>Project overview</h3><p>${esc(c.overview)}</p></section>
     <section class="case-section"><h3>Why I built this</h3><p>${esc(c.why)}</p></section>
     <div class="case-two">
@@ -1011,3 +1013,19 @@ document.addEventListener('DOMContentLoaded', () => {
   initContactForm();
   initAnalytics();
 });
+
+
+/* ============================================================================
+   LIGHT-SECTION CURSOR: switch cursor colours once the red hero is out of view
+   ============================================================================ */
+(function () {
+  const hero = document.getElementById('hero');
+  if (!hero || !('IntersectionObserver' in window)) return;
+  new IntersectionObserver(
+    (entries) => {
+      const e = entries[entries.length - 1];
+      document.documentElement.classList.toggle('on-light', !e.isIntersecting);
+    },
+    { threshold: 0.35 }
+  ).observe(hero);
+})();
