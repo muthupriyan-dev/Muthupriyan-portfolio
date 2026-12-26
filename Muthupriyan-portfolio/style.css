@@ -1570,3 +1570,11 @@ button.project-card__btn { font: inherit; cursor: pointer; }
 
 /* The 01/02 number chip covered parts of the banners, so it is hidden (still in the markup, aria-hidden) */
 .featured-card__index { display: none; }
+
+/* Mobile hero: stop the right side from being clipped */
+@media (max-width: 768px) {
+  .hero-content-container { margin: 0; min-width: 0; }
+  .hero-text-block { width: 100%; min-width: 0; }
+  .hero-name { font-size: clamp(1.7rem, 9vw, 3.2rem); }
+  .hero-actions { grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); }
+}
