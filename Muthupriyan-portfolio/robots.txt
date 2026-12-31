@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://muthupriyan-portfolio.vercel.app/sitemap.xml
